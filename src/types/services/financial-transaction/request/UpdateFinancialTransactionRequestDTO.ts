@@ -3,11 +3,7 @@ export interface UpdateFinancialTransactionRequestDTO {
     description : string,
     date : string,
     amount : number,
-    categoryId : string,
     financialResourceId : string,
     destinationFinancialResourceId? : string,
-    isDeleted : boolean,
-    createAssociatedDebt?: boolean,
-    dueDate?: string,
-    paidDebtId?: string,
+    isDeleted : boolean
 }

@@ -147,6 +147,7 @@ const AddFinancialTransactionModal = ({ onClose }: { onClose: () => void }) => {
           categoryTypes={categoryTypes}
           categories={categories}
           financialResources={financialResources}
+          isEditForm={false}
           onChange={update}
         />
         <button

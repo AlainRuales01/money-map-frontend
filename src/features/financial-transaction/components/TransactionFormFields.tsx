@@ -23,10 +23,12 @@ interface TransactionFormFieldsProps {
   categoryTypes?: CategoryTypeDropdownOptionDTO[];
   categories: (CategoryDropdownOptionDTO | DropdownOptionDTO)[];
   financialResources: DropdownOptionDTO[];
+  isEditForm?: boolean;
   onChange: (field: string, value: string | number | boolean) => void;
 }
 
 const TransactionFormFields = (props: TransactionFormFieldsProps) => {
+  const isEditForm = Boolean(props.isEditForm);
   const isPayDebt = props.isPayDebt ?? Boolean(props.paidDebtId);
   const categoryTypeId = props.categoryTypeId ?? "";
 
@@ -89,6 +91,7 @@ const TransactionFormFields = (props: TransactionFormFieldsProps) => {
     label: string,
     options: DropdownOptionDTO[],
     hideEmptyOption = false,
+    disabled = false,
   ) => (
     <div>
       <label htmlFor={id} className="text-black pr-2">
@@ -97,8 +100,12 @@ const TransactionFormFields = (props: TransactionFormFieldsProps) => {
       <select
         id={id}
         value={value}
-        onChange={(event) => props.onChange(id, event.target.value)}
-        className="border border-gray-300 p-1 rounded mb-2 text-black"
+        disabled={disabled}
+        onChange={(event) => {
+          if (disabled) return;
+          props.onChange(id, event.target.value);
+        }}
+        className="border border-gray-300 p-1 rounded mb-2 text-black disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed"
       >
         {!hideEmptyOption && <option value="">Select {label}</option>}
         {options.map((option) => (
@@ -126,13 +133,16 @@ const TransactionFormFields = (props: TransactionFormFieldsProps) => {
   }, [props.categories, props.categoryTypeId, props.categoryTypes]);
 
   useEffect(() => {
+    if (isEditForm) {
+      return;
+    }
     if (availableCategories.length === 1) {
       const singleCategoryId = availableCategories[0].id;
       if (categoryId !== singleCategoryId) {
         onChange("categoryId", singleCategoryId);
       }
     }
-  }, [availableCategories, categoryId, onChange]);
+  }, [availableCategories, categoryId, isEditForm, onChange]);
 
   const handleCreateDebtChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const checked = event.target.checked;
@@ -211,7 +221,9 @@ const TransactionFormFields = (props: TransactionFormFieldsProps) => {
           <select
             id="categoryTypeId"
             value={props.categoryTypeId || ""}
+            disabled={isEditForm}
             onChange={(event) => {
+              if (isEditForm) return;
               const newCategoryTypeId = event.target.value;
               props.onChange("categoryTypeId", newCategoryTypeId);
 
@@ -249,7 +261,7 @@ const TransactionFormFields = (props: TransactionFormFieldsProps) => {
                 props.onChange("dueDate", "");
               }
             }}
-            className="border border-gray-300 p-1 rounded mb-2 text-black"
+            className="border border-gray-300 p-1 rounded mb-2 text-black disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed"
           >
             <option value="">Select Category Type</option>
             {props.categoryTypes.map((option) => (
@@ -266,6 +278,7 @@ const TransactionFormFields = (props: TransactionFormFieldsProps) => {
         "Category",
         availableCategories,
         availableCategories.length === 1,
+        isEditForm,
       )}
       {select(
         "financialResourceId",
@@ -280,7 +293,7 @@ const TransactionFormFields = (props: TransactionFormFieldsProps) => {
           "Destination Financial resource",
           props.financialResources,
         )}
-      {debtCheckboxEnable && (
+      {!props.isEditForm && debtCheckboxEnable && (
         <div className="flex items-center gap-6 my-2">
           <div className="flex items-center gap-2">
             <input

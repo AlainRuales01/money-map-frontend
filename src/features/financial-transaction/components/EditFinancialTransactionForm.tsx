@@ -16,9 +16,6 @@ const EditFinancialTransactionForm = ({
   transaction: FinancialTransactionUpdateInfoResponseDTO;
   onClose: () => void;
 }) => {
-  const [isPayDebt, setIsPayDebt] = useState<boolean>(
-    Boolean(transaction.paidDebtId),
-  );
   const [form, setForm] = useState({
     description: transaction.description,
     date: transaction.date,
@@ -27,10 +24,7 @@ const EditFinancialTransactionForm = ({
     categoryTypeId: transaction.categoryTypeId || "",
     financialResourceId: transaction.financialResourceId,
     destinationFinancialResourceId:
-      transaction.destinationFinancialResourceId || "",
-    createAssociatedDebt: transaction.createAssociatedDebt ?? false,
-    dueDate: transaction.dueDate || "",
-    paidDebtId: transaction.paidDebtId || "",
+      transaction.destinationFinancialResourceId || ""
   });
   const { showAlert } = useAlert();
   const { mutate } = useUpdateFinancialTransactionMutation();
@@ -74,8 +68,12 @@ const EditFinancialTransactionForm = ({
     }
   }, [isErrorFinancialResources, errorFinancialResources, showAlert]);
 
-  const update = (field: string, value: string | number | boolean) =>
+  const update = (field: string, value: string | number | boolean) => {
+    if (field === "categoryId" || field === "categoryTypeId") {
+      return;
+    }
     setForm((current) => ({ ...current, [field]: value }));
+  };
 
   const submit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -83,18 +81,12 @@ const EditFinancialTransactionForm = ({
       !form.description ||
       !form.date ||
       !form.amount ||
-      !form.categoryId ||
       !form.financialResourceId
     ) {
       showAlert(
-        "Description, Date, amount, category, and source resource are required",
+        "Description, Date, amount, and source resource are required",
         "info",
       );
-      return;
-    }
-
-    if (isPayDebt && !form.paidDebtId) {
-      showAlert("Please select a debt to pay", "info");
       return;
     }
 
@@ -130,15 +122,14 @@ const EditFinancialTransactionForm = ({
     mutate(
       {
         id: transaction.id,
-        ...form,
+        description: form.description,
+        date: form.date,
+        amount: form.amount,
+        financialResourceId: form.financialResourceId,
         destinationFinancialResourceId:
           isTransfer && form.destinationFinancialResourceId
             ? form.destinationFinancialResourceId
             : undefined,
-        dueDate:
-          form.createAssociatedDebt && form.dueDate ? form.dueDate : undefined,
-        paidDebtId:
-          isPayDebt && form.paidDebtId ? form.paidDebtId : undefined,
         isDeleted: false,
       },
       { onSuccess: onClose },
@@ -150,11 +141,10 @@ const EditFinancialTransactionForm = ({
       <div className="flex flex-col gap-2 p-4">
         <TransactionFormFields
           {...form}
-          isPayDebt={isPayDebt}
-          onPayDebtChange={setIsPayDebt}
           categoryTypes={categoryTypes}
           categories={categories}
           financialResources={financialResources}
+          isEditForm={true}
           onChange={update}
         />
         <button
