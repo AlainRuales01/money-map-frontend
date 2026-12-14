@@ -5,5 +5,5 @@ export interface FinancialTransactionBasicInfoResponseDTO {
     amount : number;
     categoryName : string;
     financialResourceName : string;
-    destinationFinancialResourceName : string;
+    destinationFinancialResourceName: string | null;
 }

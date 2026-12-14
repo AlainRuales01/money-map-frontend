@@ -6,5 +6,5 @@ export interface FinancialTransactionUpdateInfoResponseDTO {
     categoryTypeId : string;
     categoryId : string;
     financialResourceId : string;
-    destinationFinancialResourceId : string;
+    destinationFinancialResourceId: string | null;
 }

@@ -4,6 +4,6 @@ export interface UpdateFinancialTransactionRequestDTO {
     date : string;
     amount : number;
     financialResourceId : string;
-    destinationFinancialResourceId? : string;
+    destinationFinancialResourceId?: string | null;
     isDeleted : boolean;
 }

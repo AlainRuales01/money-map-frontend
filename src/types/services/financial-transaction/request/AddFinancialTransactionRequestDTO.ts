@@ -4,8 +4,8 @@ export interface AddFinancialTransactionRequestDTO {
     amount: number;
     categoryId: string;
     financialResourceId: string;
-    destinationFinancialResourceId?: string;
+    destinationFinancialResourceId?: string | null;
     createAssociatedDebt: boolean;
-    dueDate?: string;
-    paidDebtId?: string;
+    dueDate?: string | null;
+    paidDebtId?: string | null;
 }
