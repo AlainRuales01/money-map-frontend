@@ -31,6 +31,9 @@ export const Navbar = () => {
         <li>
           <Link to="/financial-transactions" style={{ color: '#fff', textDecoration: 'none' }}>Transactions</Link>
         </li>
+        <li>
+          <Link to="/debts" style={{ color: '#fff', textDecoration: 'none' }}>Debts</Link>
+        </li>
         {/* <li>
           <Link to="/budgets" style={{ color: '#fff', textDecoration: 'none' }}>Budgets</Link>
         </li> */}
