@@ -4,5 +4,4 @@ export interface UpdateDebtRequestDTO {
     amount: number;
     startDate: string;
     dueDate?: string | null;
-    debtType: string;
 }
