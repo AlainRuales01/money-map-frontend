@@ -1,9 +1,9 @@
 export interface BudgetBasicInfoResponseDTO {
-    id : string 
+    id : string;
     description : string;
-    amount : number
-    startDate : string
-    endDate : string
-    categoryName : string
-    isActive : boolean
+    amount : number;
+    startDate : string;
+    endDate : string;
+    categoryName : string;
+    isActive : boolean;
 }
