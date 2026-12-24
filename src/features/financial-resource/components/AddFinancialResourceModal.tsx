@@ -17,7 +17,7 @@ const AddFinancialResourceModal = ({onClose}: AddFinancialResourceModalProps) =>
   const handleAdd = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!validateInputs()) {
-      showAlert("All fields are required", "info");
+      showAlert({ message: "All fields are required", type: "info" });
       return;
     }
 

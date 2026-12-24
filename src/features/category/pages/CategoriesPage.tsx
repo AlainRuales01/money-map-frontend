@@ -2,7 +2,7 @@ import CategoryTable from '@featuresCategory/components/CategoryTable'
 import { useEffect, useState } from 'react'
 
 import { useAlert } from '@/components/context/AlertContext';
-import { getApiResponseMessageError } from '@/utils/moneyMapApiUtil';
+import { mapApiErrorToAlert } from '@/utils/moneyMapApiUtil';
 import { useCategoriesBasicInfoQuery } from '../hooks/useCategoryHooks';
 import ToolbarCategory from '../components/ToolbarCategory';
 
@@ -18,8 +18,7 @@ const CategoriesPage = () => {
 
     useEffect(() => {
         if (isError) {
-            const errorMessage = getApiResponseMessageError(error);
-            showAlert(errorMessage, "error");
+            showAlert(mapApiErrorToAlert(error));
         }
     }, [isError, error, showAlert]);
 

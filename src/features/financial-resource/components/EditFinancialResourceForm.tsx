@@ -23,7 +23,7 @@ const EditFinancialResourceForm = ({id, name, description, isActive, onClose}: E
     const handleAdd = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (!validateInputs()) {
-            showAlert("All fields are required", "info");
+            showAlert({ message: "All fields are required", type: "info" });
             return;
         }
 

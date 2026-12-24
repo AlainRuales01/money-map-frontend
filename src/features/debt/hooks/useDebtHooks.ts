@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { debtService } from "../services/debtService";
 import { useAlert } from "@/components/context/AlertContext";
-import { getApiResponseMessageError } from "@/utils/moneyMapApiUtil";
+import { mapApiErrorToAlert } from "@/utils/moneyMapApiUtil";
 import { MONEY_MAP_KEY_CONSTANTS } from "@/constants/moneyMapKeys";
 import { QUERY_CACHE_TIMES } from "@/constants/queryCacheTimes";
 import type {
@@ -45,11 +45,10 @@ export const useAddDebtMutation = () => {
     mutationFn: (debt: AddDebtRequestDTO) => debtService.addDebt(debt),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [DEBTS_KEY] });
-      showAlert("Debt added successfully", "success");
+      showAlert({ message: "Debt added successfully", type: "success" });
     },
     onError: (error: unknown) => {
-      const errorMessage = getApiResponseMessageError(error);
-      showAlert(errorMessage, "error");
+      showAlert(mapApiErrorToAlert(error));
     },
   });
 };
@@ -63,11 +62,10 @@ export const useUpdateDebtMutation = () => {
     mutationFn: (debt: UpdateDebtRequestDTO) => debtService.updateDebt(debt),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [DEBTS_KEY] });
-      showAlert("Debt updated successfully", "success");
+      showAlert({ message: "Debt updated successfully", type: "success" });
     },
     onError: (error: unknown) => {
-      const errorMessage = getApiResponseMessageError(error);
-      showAlert(errorMessage, "error");
+      showAlert(mapApiErrorToAlert(error));
     },
   });
 };

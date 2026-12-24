@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAlert } from "@/components/context/AlertContext";
-import { getApiResponseMessageError } from "@/utils/moneyMapApiUtil";
+import { mapApiErrorToAlert } from "@/utils/moneyMapApiUtil";
 import type { GetDebtBasicInfoRequestDTO } from "@/types/services/debt";
 import { useDebtsBasicInfoQuery } from "../hooks/useDebtHooks";
 import DebtTable from "../components/DebtTable";
@@ -16,7 +16,7 @@ const DebtsPage = () => {
 
   useEffect(() => {
     if (query.isError) {
-      showAlert(getApiResponseMessageError(query.error), "error");
+      showAlert(mapApiErrorToAlert(query.error));
     }
   }, [query.isError, query.error, showAlert]);
 

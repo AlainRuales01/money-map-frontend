@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAlert } from "@/components/context/AlertContext";
-import { getApiResponseMessageError } from "@/utils/moneyMapApiUtil";
+import { mapApiErrorToAlert } from "@/utils/moneyMapApiUtil";
 import {
   useAddDebtMutation,
   useDebtTypeDropDownOptionsQuery,
@@ -27,8 +27,7 @@ const AddDebtModal = ({ onClose }: { onClose: () => void }) => {
 
   useEffect(() => {
     if (isErrorDebtTypes) {
-      const errorMessage = getApiResponseMessageError(errorDebtTypes);
-      showAlert(errorMessage, "error");
+      showAlert(mapApiErrorToAlert(errorDebtTypes));
     }
   }, [isErrorDebtTypes, errorDebtTypes, showAlert]);
 
@@ -44,20 +43,20 @@ const AddDebtModal = ({ onClose }: { onClose: () => void }) => {
       !form.startDate ||
       !form.amount
     ) {
-      showAlert(
-        "Description, debt type, amount, and start date are required",
-        "info",
-      );
+      showAlert({
+        message: "Description, debt type, amount, and start date are required",
+        type: "info",
+      });
       return;
     }
 
     if (form.amount < 0.01) {
-      showAlert("Amount must be at least 0.01", "info");
+      showAlert({ message: "Amount must be at least 0.01", type: "info" });
       return;
     }
 
     if (form.dueDate && new Date(form.dueDate) < new Date(form.startDate)) {
-      showAlert("Due date cannot be before the start date", "info");
+      showAlert({ message: "Due date cannot be before the start date", type: "info" });
       return;
     }
 

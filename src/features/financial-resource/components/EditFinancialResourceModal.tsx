@@ -1,7 +1,7 @@
 import { useAlert } from '@/components/context/AlertContext';
 
 import { useEffect } from "react";
-import { getApiResponseMessageError } from '@/utils/moneyMapApiUtil';
+import { mapApiErrorToAlert } from '@/utils/moneyMapApiUtil';
 import EditFinancialResourceForm from './EditFinancialResourceForm';
 import { useFinancialResourcesUpdateInfoQuery } from '../hooks/useFinancialResourceHooks';
 
@@ -18,8 +18,7 @@ const EditFinancialResourceModal = ({id, onClose}: EditFinancialResourceModalPro
 
     useEffect(() => {
         if (isFinancialResourceError) {
-            const errorMessage = getApiResponseMessageError(financialResourceError);
-            showAlert(errorMessage, "error");
+            showAlert(mapApiErrorToAlert(financialResourceError));
             onClose();
         }
     }, [isFinancialResourceError, financialResourceError, showAlert, onClose]);

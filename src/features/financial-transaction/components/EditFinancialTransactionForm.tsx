@@ -3,7 +3,7 @@ import { useAlert } from "@/components/context/AlertContext";
 import type { FinancialTransactionUpdateInfoResponseDTO } from "@/types/services/financial-transaction";
 import { useUpdateFinancialTransactionMutation } from "../hooks/useFinancialTransactionHooks";
 import TransactionFormFields from "./TransactionFormFields";
-import { getApiResponseMessageError } from "@/utils/moneyMapApiUtil";
+import { mapApiErrorToAlert } from "@/utils/moneyMapApiUtil";
 import { useCategoriesDropDownOptionsQuery } from "@/features/category/hooks/useCategoryHooks";
 import { useFinancialResourcesDropDownOptionsQuery } from "@/features/financial-resource/hooks/useFinancialResourceHooks";
 import { useCategoryTypesDropDownOptionsQuery } from "@/features/category-type/hooks/useCategoryTypeHooks";
@@ -49,22 +49,19 @@ const EditFinancialTransactionForm = ({
 
   useEffect(() => {
     if (isErrorCategoryTypes) {
-      const errorMessage = getApiResponseMessageError(errorCategoryTypes);
-      showAlert(errorMessage, "error");
+      showAlert(mapApiErrorToAlert(errorCategoryTypes));
     }
   }, [isErrorCategoryTypes, errorCategoryTypes, showAlert]);
 
   useEffect(() => {
     if (isErrorCategories) {
-      const errorMessage = getApiResponseMessageError(errorCategories);
-      showAlert(errorMessage, "error");
+      showAlert(mapApiErrorToAlert(errorCategories));
     }
   }, [isErrorCategories, errorCategories, showAlert]);
 
   useEffect(() => {
     if (isErrorFinancialResources) {
-      const errorMessage = getApiResponseMessageError(errorFinancialResources);
-      showAlert(errorMessage, "error");
+      showAlert(mapApiErrorToAlert(errorFinancialResources));
     }
   }, [isErrorFinancialResources, errorFinancialResources, showAlert]);
 
@@ -83,10 +80,11 @@ const EditFinancialTransactionForm = ({
       !form.amount ||
       !form.financialResourceId
     ) {
-      showAlert(
-        "Description, Date, amount, and source resource are required",
-        "info",
-      );
+      showAlert({
+        message:
+          "Description, Date, amount, and source resource are required",
+        type: "info",
+      });
       return;
     }
 
@@ -98,24 +96,26 @@ const EditFinancialTransactionForm = ({
 
     if (isTransfer) {
       if (!form.destinationFinancialResourceId) {
-        showAlert(
-          "Destination Financial resource is required for transfer transactions",
-          "info",
-        );
+        showAlert({
+          message:
+            "Destination Financial resource is required for transfer transactions",
+          type: "info",
+        });
         return;
       }
 
       if (form.financialResourceId === form.destinationFinancialResourceId) {
-        showAlert(
-          "Destination Financial resource cannot be the same as the Source Financial resource",
-          "info",
-        );
+        showAlert({
+          message:
+            "Destination Financial resource cannot be the same as the Source Financial resource",
+          type: "info",
+        });
         return;
       }
     }
 
     if (form.amount <= 0) {
-      showAlert("Amount must be greater than 0", "info");
+      showAlert({ message: "Amount must be greater than 0", type: "info" });
       return;
     }
 

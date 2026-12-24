@@ -1,7 +1,7 @@
 import { useAlert } from '@/components/context/AlertContext';
 
 import { useEffect } from "react";
-import { getApiResponseMessageError } from '@/utils/moneyMapApiUtil';
+import { mapApiErrorToAlert } from '@/utils/moneyMapApiUtil';
 import EditBudgetForm from './EditBudgetForm';
 import { useBudgetsUpdateInfoQuery } from '../hooks/useBudgetHooks';
 
@@ -18,8 +18,7 @@ const EditBudgetModal = ({id, onClose}: EditBudgetModalProps) => {
 
     useEffect(() => {
         if (isBudgetError) {
-            const errorMessage = getApiResponseMessageError(budgetError);
-            showAlert(errorMessage, "error");
+            showAlert(mapApiErrorToAlert(budgetError));
             onClose();
         }
     }, [isBudgetError, budgetError, showAlert, onClose]);

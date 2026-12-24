@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 import { useAlert } from '@/components/context/AlertContext';
-import { getApiResponseMessageError } from '@/utils/moneyMapApiUtil';
+import { mapApiErrorToAlert } from '@/utils/moneyMapApiUtil';
 
 import { useBudgetsBasicInfoQuery } from '../hooks/useBudgetHooks';
 import BudgetTable from '../components/BudgetTable';
@@ -21,8 +21,7 @@ const BudgetsPage = () => {
 
     useEffect(() => {
         if (isError) {
-            const errorMessage = getApiResponseMessageError(error);
-            showAlert(errorMessage, "error");
+            showAlert(mapApiErrorToAlert(error));
         }
     }, [isError, error, showAlert]);
 

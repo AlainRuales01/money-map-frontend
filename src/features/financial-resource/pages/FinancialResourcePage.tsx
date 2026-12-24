@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 import { useAlert } from '@/components/context/AlertContext';
-import { getApiResponseMessageError } from '@/utils/moneyMapApiUtil';
+import { mapApiErrorToAlert } from '@/utils/moneyMapApiUtil';
 import { useFinancialResourcesBasicInfoQuery } from '../hooks/useFinancialResourceHooks';
 import ToolbarFinancialResource from '../components/ToolbarFinancialResource';
 import FinancialResourceTable from '../components/FinancialResourceTable';
@@ -17,8 +17,7 @@ const FinancialResourcePage = () => {
 
     useEffect(() => {
         if (isError) {
-            const errorMessage = getApiResponseMessageError(error);
-            showAlert(errorMessage, "error");
+            showAlert(mapApiErrorToAlert(error));
         }
     }, [isError, error, showAlert]);
 

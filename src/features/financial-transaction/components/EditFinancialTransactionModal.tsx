@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useAlert } from "@/components/context/AlertContext";
-import { getApiResponseMessageError } from "@/utils/moneyMapApiUtil";
+import { mapApiErrorToAlert } from "@/utils/moneyMapApiUtil";
 import { useFinancialTransactionUpdateInfoQuery } from "../hooks/useFinancialTransactionHooks";
 import EditFinancialTransactionForm from "./EditFinancialTransactionForm";
 
@@ -15,7 +15,7 @@ const EditFinancialTransactionModal = ({
   const { showAlert } = useAlert();
   useEffect(() => {
     if (query.isError) {
-      showAlert(getApiResponseMessageError(query.error), "error");
+      showAlert(mapApiErrorToAlert(query.error));
       onClose();
     }
   }, [query.isError, query.error, showAlert, onClose]);

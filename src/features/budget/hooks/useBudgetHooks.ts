@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { budgetService } from '@featuresBudget/services/budgetService';
 import { useAlert } from '@/components/context/AlertContext';
-import { getApiResponseMessageError } from '@/utils/moneyMapApiUtil';
+import { mapApiErrorToAlert } from '@/utils/moneyMapApiUtil';
 import type { AddBudgetRequestDTO, GetBudgetBasicInfoRequestDTO, GetBudgetUpdateInfoRequestDTO, UpdateBudgetRequestDTO } from '@/types/services/budget';
 import { MONEY_MAP_KEY_CONSTANTS } from '@/constants/moneyMapKeys';
 
@@ -30,11 +30,10 @@ export const useAddBudgetMutation = () => {
         mutationFn: (budget: AddBudgetRequestDTO) => budgetService.addBudget(budget),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: [BUDGETS_KEY, 'basicInfo'] });
-            showAlert("Budget added successfully", "success");
+            showAlert({ message: "Budget added successfully", type: "success" });
         },
         onError: (error: unknown) => {
-            const errorMessage = getApiResponseMessageError(error);
-            showAlert(errorMessage, "error");
+            showAlert(mapApiErrorToAlert(error));
         }
     });
 }
@@ -48,11 +47,10 @@ export const useUpdateBudgetMutation = () => {
         mutationFn: (budget: UpdateBudgetRequestDTO) => budgetService.updateBudget(budget),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: [BUDGETS_KEY] });
-            showAlert("Budget updated successfully", "success");
+            showAlert({ message: "Budget updated successfully", type: "success" });
         },
         onError: (error: unknown) => {
-            const errorMessage = getApiResponseMessageError(error);
-            showAlert(errorMessage, "error");
+            showAlert(mapApiErrorToAlert(error));
         }
     });
 }

@@ -5,7 +5,7 @@ import type { CategoryTypeDropdownOptionDTO } from "@/types/services/category-ty
 import { CategoryTypeCode } from "@/constants/categoryTypeCode";
 import { useNotPaidDebtDropDownOptionsQuery } from "@/features/debt/hooks/useDebtHooks";
 import { useAlert } from "@/components/context/AlertContext";
-import { getApiResponseMessageError } from "@/utils/moneyMapApiUtil";
+import { mapApiErrorToAlert } from "@/utils/moneyMapApiUtil";
 
 interface TransactionFormFieldsProps {
   description: string;
@@ -59,8 +59,7 @@ const TransactionFormFields = (props: TransactionFormFieldsProps) => {
 
   useEffect(() => {
     if (isErrorDebts) {
-      const errorMessage = getApiResponseMessageError(errorDebts);
-      showAlert(errorMessage, "error");
+      showAlert(mapApiErrorToAlert(errorDebts));
     }
   }, [isErrorDebts, errorDebts, showAlert]);
 

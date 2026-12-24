@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { categoryService } from '@featuresCategory/services/categoryService';
 import { useAlert } from '@/components/context/AlertContext';
-import { getApiResponseMessageError } from '@/utils/moneyMapApiUtil';
+import { mapApiErrorToAlert } from '@/utils/moneyMapApiUtil';
 import type { AddCategoryRequestDTO, GetCategoryBasicInfoRequestDTO, GetCategoryUpdateInfoRequestDTO } from '@/types/services/category';
 import type { UpdateCategoryRequestDTO } from '@/types/services/category/request/UpdateCategoryRequestDTO';
 import { MONEY_MAP_KEY_CONSTANTS } from '@/constants/moneyMapKeys';
@@ -32,11 +32,10 @@ export const useAddCategoryMutation = () => {
         mutationFn: (category: AddCategoryRequestDTO) => categoryService.addCategory(category),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: [CATEGORIES_KEY] });
-            showAlert("Category added successfully", "success");
+            showAlert({ message: "Category added successfully", type: "success" });
         },
         onError: (error: unknown) => {
-            const errorMessage = getApiResponseMessageError(error);
-            showAlert(errorMessage, "error");
+            showAlert(mapApiErrorToAlert(error));
         }
     });
 }
@@ -50,11 +49,10 @@ export const useUpdateCategoryMutation = () => {
         mutationFn: (category: UpdateCategoryRequestDTO) => categoryService.updateCategory(category),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: [CATEGORIES_KEY] });
-            showAlert("Category updated successfully", "success");
+            showAlert({ message: "Category updated successfully", type: "success" });
         },
         onError: (error: unknown) => {
-            const errorMessage = getApiResponseMessageError(error);
-            showAlert(errorMessage, "error");
+            showAlert(mapApiErrorToAlert(error));
         }
     });
 }

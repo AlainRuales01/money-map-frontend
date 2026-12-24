@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useCategoriesDropDownOptionsQuery } from "@/features/category/hooks/useCategoryHooks";
-import { getApiResponseMessageError } from "@/utils/moneyMapApiUtil";
+import { mapApiErrorToAlert } from "@/utils/moneyMapApiUtil";
 import { useAlert } from "@/components/context/AlertContext";
 import { useFinancialResourcesDropDownOptionsQuery } from "@/features/financial-resource/hooks/useFinancialResourceHooks";
 import { useCategoryTypesDropDownOptionsQuery } from "@/features/category-type/hooks/useCategoryTypeHooks";
@@ -49,22 +49,19 @@ const FilterFinancialTransactions = ({
 
   useEffect(() => {
     if (isErrorCategoryTypes) {
-      const errorMessage = getApiResponseMessageError(errorCategoryTypes);
-      showAlert(errorMessage, "error");
+      showAlert(mapApiErrorToAlert(errorCategoryTypes));
     }
   }, [isErrorCategoryTypes, errorCategoryTypes, showAlert]);
 
   useEffect(() => {
     if (isErrorCategories) {
-      const errorMessage = getApiResponseMessageError(errorCategories);
-      showAlert(errorMessage, "error");
+      showAlert(mapApiErrorToAlert(errorCategories));
     }
   }, [isErrorCategories, errorCategories, showAlert]);
 
   useEffect(() => {
     if (isErrorFinancialResources) {
-      const errorMessage = getApiResponseMessageError(errorFinancialResources);
-      showAlert(errorMessage, "error");
+      showAlert(mapApiErrorToAlert(errorFinancialResources));
     }
   }, [isErrorFinancialResources, errorFinancialResources, showAlert]);
 

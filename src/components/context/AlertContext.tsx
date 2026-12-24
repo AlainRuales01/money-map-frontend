@@ -1,7 +1,16 @@
 import { createContext, useContext } from 'react';
 
+export type AlertType = 'success' | 'error' | 'info';
+
+export interface AlertOptions {
+  message: string;
+  type?: AlertType;
+  details?: string[];
+  duration?: number;
+}
+
 export interface AlertContextType {
-  showAlert: (message: string, type?: 'success' | 'error' | 'info') => void;
+  showAlert: (options: AlertOptions) => void;
 }
 
 export const AlertContext = createContext<AlertContextType | undefined>(undefined);

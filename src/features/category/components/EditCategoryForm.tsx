@@ -1,7 +1,7 @@
 import { useUpdateCategoryMutation } from '../hooks/useCategoryHooks';
 import { useAlert } from '@/components/context/AlertContext';
 import { useCategoryTypesAddableDropDownOptionsQuery } from "@featuresCategoryType/hooks/useCategoryTypeHooks";
-import { getApiResponseMessageError } from '@/utils/moneyMapApiUtil';
+import { mapApiErrorToAlert } from '@/utils/moneyMapApiUtil';
 import { useEffect, useState } from 'react';
 
 interface EditCategoryFormProps {
@@ -28,15 +28,14 @@ const EditCategoryForm = ({id, name, description, typeId, isActive, onClose}: Ed
 
     useEffect(() => {
         if (isError) {
-            const errorMessage = getApiResponseMessageError(error);
-            showAlert(errorMessage, "error");
+            showAlert(mapApiErrorToAlert(error));
         }
     }, [isError, error, showAlert]);
 
     const handleAdd = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (!validateInputs()) {
-            showAlert("All fields are required", "info");
+            showAlert({ message: "All fields are required", type: "info" });
             return;
         }
 

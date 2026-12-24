@@ -1,7 +1,7 @@
 import { useAlert } from '@/components/context/AlertContext';
 
 import { useEffect } from "react";
-import { getApiResponseMessageError } from '@/utils/moneyMapApiUtil';
+import { mapApiErrorToAlert } from '@/utils/moneyMapApiUtil';
 import { useCategoriesUpdateInfoQuery } from '@featuresCategory/hooks/useCategoryHooks';
 import EditCategoryForm from '@featuresCategory/components/EditCategoryForm';
 
@@ -18,8 +18,7 @@ const EditCategoryModal = ({id, onClose}: EditCategoryModalProps) => {
 
     useEffect(() => {
         if (isCategoryError) {
-            const errorMessage = getApiResponseMessageError(categoryError);
-            showAlert(errorMessage, "error");
+            showAlert(mapApiErrorToAlert(categoryError));
             onClose();
         }
     }, [isCategoryError, categoryError, showAlert, onClose]);

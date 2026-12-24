@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAlert } from '@/components/context/AlertContext';
-import { getApiResponseMessageError } from '@/utils/moneyMapApiUtil';
+import { mapApiErrorToAlert } from '@/utils/moneyMapApiUtil';
 import { financialResourceService } from '@featuresFinancialResource/services/financialResourceService';
 import type { GetFinancialResourceBasicInfoRequestDTO } from '@/types/services/financial-resource/request/GetFinancialResourceBasicInfoRequestDTO';
 import type { AddFinancialResourceRequestDTO, GetFinancialResourceUpdateInfoRequestDTO, UpdateFinancialResourceRequestDTO } from '@/types/services/financial-resource';
@@ -33,11 +33,10 @@ export const useAddFinancialResourceMutation = () => {
         mutationFn: (financialResource: AddFinancialResourceRequestDTO) => financialResourceService.addFinancialResource(financialResource),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: [FINANCIAL_RESOURCES_KEY, 'basicInfo'] });
-            showAlert("Financial resource added successfully", "success");
+            showAlert({ message: "Financial resource added successfully", type: "success" });
         },
         onError: (error: unknown) => {
-            const errorMessage = getApiResponseMessageError(error);
-            showAlert(errorMessage, "error");
+            showAlert(mapApiErrorToAlert(error));
         }
     });
 }
@@ -51,11 +50,10 @@ export const useUpdateFinancialResourceMutation = () => {
         mutationFn: (financialResource: UpdateFinancialResourceRequestDTO) => financialResourceService.updateFinancialResource(financialResource),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: [FINANCIAL_RESOURCES_KEY] });
-            showAlert("Financial resource updated successfully", "success");
+            showAlert({ message: "Financial resource updated successfully", type: "success" });
         },
         onError: (error: unknown) => {
-            const errorMessage = getApiResponseMessageError(error);
-            showAlert(errorMessage, "error");
+            showAlert(mapApiErrorToAlert(error));
         }
     });
 }

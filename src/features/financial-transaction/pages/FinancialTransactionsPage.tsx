@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAlert } from "@/components/context/AlertContext";
-import { getApiResponseMessageError } from "@/utils/moneyMapApiUtil";
+import { mapApiErrorToAlert } from "@/utils/moneyMapApiUtil";
 import { useFinancialTransactionsBasicInfoQuery } from "../hooks/useFinancialTransactionHooks";
 import FinancialTransactionTable from "../components/FinancialTransactionTable";
 import ToolbarFinancialTransaction from "../components/ToolbarFinancialTransaction";
@@ -23,7 +23,7 @@ const FinancialTransactionsPage = () => {
 
   useEffect(() => {
     if (query.isError)
-      showAlert(getApiResponseMessageError(query.error), "error");
+      showAlert(mapApiErrorToAlert(query.error));
   }, [query.isError, query.error, showAlert]);
 
   return (

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAlert } from "@/components/context/AlertContext";
-import { getApiResponseMessageError } from "@/utils/moneyMapApiUtil";
+import { mapApiErrorToAlert } from "@/utils/moneyMapApiUtil";
 import { useDebtTypeDropDownOptionsQuery } from "../hooks/useDebtHooks";
 
 const DEBT_STATUS_OPTIONS = [
@@ -39,8 +39,7 @@ const FilterDebts = ({ onSearch }: FilterDebtsProps) => {
 
   useEffect(() => {
     if (isErrorDebtTypes) {
-      const errorMessage = getApiResponseMessageError(errorDebtTypes);
-      showAlert(errorMessage, "error");
+      showAlert(mapApiErrorToAlert(errorDebtTypes));
     }
   }, [isErrorDebtTypes, errorDebtTypes, showAlert]);
 

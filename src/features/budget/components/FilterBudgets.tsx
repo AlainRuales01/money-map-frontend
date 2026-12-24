@@ -1,6 +1,6 @@
 import { useAlert } from "@/components/context/AlertContext";
 import { useCategoriesDropDownOptionsQuery } from "@/features/category/hooks/useCategoryHooks";
-import { getApiResponseMessageError } from "@/utils/moneyMapApiUtil";
+import { mapApiErrorToAlert } from "@/utils/moneyMapApiUtil";
 import { useEffect, useState } from "react";
 
 interface FilterCategoriesProps {
@@ -19,8 +19,7 @@ const FilterBudgets = ({onSearch}: FilterCategoriesProps) => {
 
     useEffect(() => {
         if (isError) {
-          const errorMessage = getApiResponseMessageError(error);
-          showAlert(errorMessage, "error");
+          showAlert(mapApiErrorToAlert(error));
         }
       }, [isError, error, showAlert]);
 

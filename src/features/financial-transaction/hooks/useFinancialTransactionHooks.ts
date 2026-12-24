@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAlert } from '@/components/context/AlertContext';
-import { getApiResponseMessageError } from '@/utils/moneyMapApiUtil';
+import { mapApiErrorToAlert } from '@/utils/moneyMapApiUtil';
 import type {
   AddFinancialTransactionRequestDTO,
   GetFinancialTransactionBasicInfoRequestDTO,
@@ -34,9 +34,9 @@ export const useAddFinancialTransactionMutation = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [TRANSACTIONS_KEY, 'basicInfo'] });
       queryClient.invalidateQueries({ queryKey: [MONEY_MAP_KEY_CONSTANTS.DEBTS] });
-      showAlert('Financial transaction added successfully', 'success');
+      showAlert({ message: 'Financial transaction added successfully', type: 'success' });
     },
-    onError: (error: unknown) => showAlert(getApiResponseMessageError(error), 'error'),
+    onError: (error: unknown) => showAlert(mapApiErrorToAlert(error)),
   });
 };
 
@@ -52,8 +52,8 @@ export const useUpdateFinancialTransactionMutation = () => {
       queryClient.invalidateQueries({ queryKey: [TRANSACTIONS_KEY] });
       queryClient.invalidateQueries({ queryKey: [MONEY_MAP_KEY_CONSTANTS.FINANCIAL_RESOURCES] });
       queryClient.invalidateQueries({ queryKey: [MONEY_MAP_KEY_CONSTANTS.DEBTS] });
-      showAlert('Financial transaction updated successfully', 'success');
+      showAlert({ message: 'Financial transaction updated successfully', type: 'success' });
     },
-    onError: (error: unknown) => showAlert(getApiResponseMessageError(error), 'error'),
+    onError: (error: unknown) => showAlert(mapApiErrorToAlert(error)),
   });
 };

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAlert } from "@/components/context/AlertContext";
 import { useAddFinancialTransactionMutation } from "../hooks/useFinancialTransactionHooks";
 import TransactionFormFields from "./TransactionFormFields";
-import { getApiResponseMessageError } from "@/utils/moneyMapApiUtil";
+import { mapApiErrorToAlert } from "@/utils/moneyMapApiUtil";
 import { useCategoriesDropDownOptionsQuery } from "@/features/category/hooks/useCategoryHooks";
 import { useFinancialResourcesDropDownOptionsQuery } from "@/features/financial-resource/hooks/useFinancialResourceHooks";
 import { useCategoryTypesDropDownOptionsQuery } from "@/features/category-type/hooks/useCategoryTypeHooks";
@@ -45,22 +45,19 @@ const AddFinancialTransactionModal = ({ onClose }: { onClose: () => void }) => {
 
   useEffect(() => {
     if (isErrorCategoryTypes) {
-      const errorMessage = getApiResponseMessageError(errorCategoryTypes);
-      showAlert(errorMessage, "error");
+      showAlert(mapApiErrorToAlert(errorCategoryTypes));
     }
   }, [isErrorCategoryTypes, errorCategoryTypes, showAlert]);
 
   useEffect(() => {
     if (isErrorCategories) {
-      const errorMessage = getApiResponseMessageError(errorCategories);
-      showAlert(errorMessage, "error");
+      showAlert(mapApiErrorToAlert(errorCategories));
     }
   }, [isErrorCategories, errorCategories, showAlert]);
 
   useEffect(() => {
     if (isErrorFinancialResources) {
-      const errorMessage = getApiResponseMessageError(errorFinancialResources);
-      showAlert(errorMessage, "error");
+      showAlert(mapApiErrorToAlert(errorFinancialResources));
     }
   }, [isErrorFinancialResources, errorFinancialResources, showAlert]);
 
@@ -76,15 +73,16 @@ const AddFinancialTransactionModal = ({ onClose }: { onClose: () => void }) => {
       !form.categoryId ||
       !form.financialResourceId
     ) {
-      showAlert(
-        "Description, Date, amount, category, and source resource are required",
-        "info",
-      );
+      showAlert({
+        message:
+          "Description, Date, amount, category, and source resource are required",
+        type: "info",
+      });
       return;
     }
 
     if (isPayDebt && !form.paidDebtId) {
-      showAlert("Please select a debt to pay", "info");
+      showAlert({ message: "Please select a debt to pay", type: "info" });
       return;
     }
 
@@ -95,29 +93,31 @@ const AddFinancialTransactionModal = ({ onClose }: { onClose: () => void }) => {
       selectedCategoryType?.code?.toUpperCase() === CategoryTypeCode.TRANSFER;
     if (isTransfer) {
       if (!form.destinationFinancialResourceId) {
-        showAlert(
-          "Destination Financial resource is required for transfer transactions",
-          "info",
-        );
+        showAlert({
+          message:
+            "Destination Financial resource is required for transfer transactions",
+          type: "info",
+        });
         return;
       }
 
       if (form.financialResourceId === form.destinationFinancialResourceId) {
-        showAlert(
-          "Destination Financial resource cannot be the same as the Source Financial resource",
-          "info",
-        );
+        showAlert({
+          message:
+            "Destination Financial resource cannot be the same as the Source Financial resource",
+          type: "info",
+        });
         return;
       }
     }
 
     if (form.amount <= 0) {
-      showAlert("Amount must be greater than 0", "info");
+      showAlert({ message: "Amount must be greater than 0", type: "info" });
       return;
     }
 
     if (form.dueDate && new Date(form.dueDate) < new Date(form.date)) {
-      showAlert("Due date cannot be before the transaction date", "info");
+      showAlert({ message: "Due date cannot be before the transaction date", type: "info" });
       return;
     }
 

@@ -1,5 +1,5 @@
 import { useAlert } from '@/components/context/AlertContext';
-import { getApiResponseMessageError } from '@/utils/moneyMapApiUtil';
+import { mapApiErrorToAlert } from '@/utils/moneyMapApiUtil';
 import { useEffect, useState } from 'react';
 import { useUpdateBudgetMutation } from '../hooks/useBudgetHooks';
 import { useCategoriesDropDownOptionsQuery } from '@/features/category/hooks/useCategoryHooks';
@@ -33,15 +33,14 @@ const EditBudgetForm = ({id, description: description, amount, startDate, endDat
 
     useEffect(() => {
         if (isError) {
-            const errorMessage = getApiResponseMessageError(error);
-            showAlert(errorMessage, "error");
+            showAlert(mapApiErrorToAlert(error));
         }
     }, [isError, error, showAlert]);
 
     const handleAdd = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (!validateInputs()) {
-            showAlert("All fields are required", "info");
+            showAlert({ message: "All fields are required", type: "info" });
             return;
         }
 
